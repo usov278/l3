@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа · Веб-анимация</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="identity" href="#top">Усов Алексей <span>ИВТ-2</span></a>
+    <nav aria-label="Анимации">
+      <ul><li><a href="#a9">Маятник</a></li><li><a href="#a10">Почерк</a></li><li><a href="#a13">Муравьи</a></li><li><a href="#a18">Герои</a></li></ul>
+    </nav>
+  </header>
+  <main class="wrap" id="top">
+    <h1>Веб-анимация</h1>
+    <noscript><p>Для запуска анимаций включите JavaScript.</p></noscript>
+    <div class="exercises">
+      <section class="exercise" id="a9">
+        <header><span>09</span><h2>Маятник</h2></header>
+        <button class="scene cradle" id="cradle" type="button" aria-label="Запустить маятник">
+          <span class="balls" aria-hidden="true">
+            <span class="ball left"></span><span class="ball"></span><span class="ball"></span><span class="ball"></span><span class="ball"></span><span class="ball right"></span>
+          </span>
+        </button>
+        <p>Нажми на шарики. Сначала отклонится левый шарик, затем правый. С каждым качанием угол уменьшается.</p>
+      </section>
+      <section class="exercise" id="a10">
+        <header><span>10</span><h2>Рукописная надпись</h2></header>
+        <figure class="scene handwriting">
+          <svg id="script" viewBox="110 60 704 225" role="img" aria-labelledby="script-caption">
+            <title id="script-caption">Рукописная надпись «Усов Алексей»</title>
+            <g id="strokes" fill="none" stroke="#272748" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- У -->
+              <path d="M198 103 C195 116 188 130 188 143 C189 157 198 157 206 148 C213 141 215 127 216 119 C218 117 217 147 216 170 C215 190 216 212 210 226 C204 236 173 224 155 217"/>
+              <!-- с, о, в -->
+              <path d="M236 192 C224 185 217 196 222 205 C228 215 240 211 253 206"/>
+              <path d="M254 208 C249 204 253 198 258 197 C271 192 286 193 289 204 C291 216 267 224 256 216 C253 212 255 207 260 205 C273 210 294 203 312 190"/>
+              <path d="M312 190 C330 181 355 158 358 145 C363 130 349 132 340 142 C325 156 315 178 316 200 C316 216 324 228 339 227 C352 225 350 212 341 202 C335 194 325 190 316 191"/>
+              <!-- А -->
+              <path d="M481 222 C484 211 496 187 508 165 C513 155 520 142 525 141 C536 137 525 167 521 184 C516 204 506 231 501 240 C500 232 500 218 496 207 C492 196 484 188 475 184 C487 176 510 176 544 177"/>
+              <!-- л, е, к -->
+              <path d="M512 219 C525 210 539 191 550 183 C564 171 552 190 543 205 C530 227 536 229 552 213 C563 204 577 188 587 180"/>
+              <path d="M587 180 C582 189 566 211 566 220 C571 227 590 207 601 196 C609 189 617 181 624 176"/>
+              <path d="M625 174 C617 186 601 204 598 215 C594 222 601 217 611 208 C618 202 629 193 639 187 M613 208 C618 208 611 222 620 230 C629 239 641 227 657 216"/>
+              <!-- с, е, й -->
+              <path d="M656 216 C665 209 678 191 676 184 C674 177 662 188 656 199 C648 211 649 221 660 223 C670 224 682 214 695 205"/>
+              <path d="M695 205 C702 198 713 187 717 181 C725 171 720 187 710 196 C700 206 696 213 700 218 C703 223 714 217 725 211"/>
+              <path d="M723 212 C731 205 729 196 718 186 C712 180 707 171 714 164 C721 159 734 158 742 162"/>
+              <path d="M715 146 C730 134 741 136 754 142 C761 145 766 149 773 152"/>
+            </g>
+            <circle id="pen" cx="0" cy="0" r="3" fill="#b14d2b" visibility="hidden"></circle>
+          </svg>
+        </figure>
+        <div class="controls"><button id="write" type="button">Написать заново</button><output id="write-status" aria-live="polite"></output></div>
+        <p>Штрихи с фотографии появляются по очереди: кончик пера движется по кривым Безье.</p>
+        <details class="original"><summary>Фото исходной надписи</summary><img src="handwriting-source.png" alt="Рукописная надпись «Усов Алексей» на клетчатой бумаге"></details>
+      </section>
+      <section class="exercise" id="a13">
+        <header><span>13</span><h2>Сахарный кубик</h2></header>
+        <figure class="scene ants" id="ants">
+          <div class="sugar">Сахарный кубик</div>
+          <span class="ant ant-one" aria-hidden="true"><img src="ant.png" alt=""></span>
+          <span class="ant ant-two" aria-hidden="true"><img src="ant.png" alt=""></span>
+          <span class="ant ant-three" aria-hidden="true"><img src="ant.png" alt=""></span>
+        </figure>
+        <div class="controls"><button id="ants-toggle" type="button" aria-pressed="false">Пустить муравьёв</button></div>
+        <p class="source">Изображение муравья: <a href="https://commons.wikimedia.org/wiki/File:Ant_clipart.svg">OpenClipart / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+      </section>
+      <section class="exercise heroes-exercise" id="a18">
+        <header><span>18</span><h2>Герои Marvel</h2></header>
+        <div class="heroes">
+          <button type="button" class="hero pietro" aria-label="Пьетро Максимофф: сверхскорость">
+            <span class="hero-stage" aria-hidden="true">
+              <span class="effect"></span>
+              <span class="person"><span class="cape"></span><span class="leg leg-a"></span><span class="leg leg-b"></span><span class="body"></span><span class="arm arm-a"></span><span class="arm arm-b"></span><span class="head"><span class="hair"></span><span class="eyes"></span></span></span>
+            </span>
+            <span class="hero-name">Пьетро Максимофф</span><span class="power-name">Сверхскорость</span>
+          </button>
+          <button type="button" class="hero agatha" aria-label="Агата Харкнесс: пурпурная магия">
+            <span class="hero-stage" aria-hidden="true">
+              <span class="effect"></span>
+              <span class="person"><span class="cape"></span><span class="leg leg-a"></span><span class="leg leg-b"></span><span class="body"></span><span class="arm arm-a"></span><span class="arm arm-b"></span><span class="head"><span class="hair"></span><span class="eyes"></span></span></span>
+            </span>
+            <span class="hero-name">Агата Харкнесс</span><span class="power-name">Пурпурная магия</span>
+          </button>
+          <button type="button" class="hero hawkeye" aria-label="Соколиный глаз: выстрел из лука">
+            <span class="hero-stage" aria-hidden="true">
+              <span class="effect"></span>
+              <span class="person"><span class="cape"></span><span class="leg leg-a"></span><span class="leg leg-b"></span><span class="body"></span><span class="arm arm-a"></span><span class="arm arm-b"></span><span class="head"><span class="hair"></span><span class="eyes"></span></span><span class="bow"></span></span>
+            </span>
+            <span class="hero-name">Соколиный глаз</span><span class="power-name">Выстрел из лука</span>
+          </button>
+          <button type="button" class="hero loki" aria-label="Локи: магические двойники">
+            <span class="hero-stage" aria-hidden="true">
+              <span class="effect"></span>
+              <span class="person"><span class="cape"></span><span class="leg leg-a"></span><span class="leg leg-b"></span><span class="body"></span><span class="arm arm-a"></span><span class="arm arm-b"></span><span class="head"><span class="hair"></span><span class="eyes"></span></span></span>
+            </span>
+            <span class="hero-name">Локи</span><span class="power-name">Магические двойники</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap mastfoot"><small>Лабораторная работа по веб-анимации</small><a href="#top">К началу</a></footer>
+</body>
+</html>
